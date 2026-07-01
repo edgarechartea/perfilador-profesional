@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfilador Profesional</title>
+<style>
+  :root {
+    --navy: #1F3B57;
+    --navy-dark: #142A3F;
+    --gold: #C9972F;
+    --green: #2E7D4F;
+    --bg: #F6F7F9;
+    --card: #FFFFFF;
+    --text: #23303D;
+    --muted: #64748B;
+    --border: #E2E8F0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  #app { max-width: 760px; margin: 0 auto; padding: 0 16px 60px; }
+  header.top {
+    background: var(--navy);
+    color: #fff;
+    padding: 28px 16px;
+    margin: 0 -16px 24px;
+    text-align: center;
+  }
+  header.top h1 { margin: 0 0 6px; font-size: 26px; }
+  header.top p { margin: 0; color: #C9D6E3; font-size: 14px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 18px;
+  }
+  h2.section-title {
+    color: var(--navy);
+    font-size: 19px;
+    margin-top: 0;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 8px;
+  }
+  p.section-help { font-size: 13px; color: var(--muted); margin-top: -6px; }
+  label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 6px; }
+  input[type=text], input[type=number], select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 14px;
+    font-family: inherit;
+  }
+  textarea { resize: vertical; min-height: 56px; }
+  .question { margin-bottom: 18px; }
+  .question p.qtext { font-weight: 500; margin: 0 0 8px; }
+  .scale { display: flex; justify-content: space-between; gap: 6px; }
+  .scale label.opt {
+    flex: 1;
+    text-align: center;
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 2px;
+    cursor: pointer;
+    background: #fff;
+  }
+  .scale input[type=radio] { display: block; margin: 0 auto 4px; }
+  .scale label.opt.checked { border-color: var(--gold); background: #FCF3D9; }
+  .checkrow { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .checkrow label {
+    font-weight: 400; font-size: 13.5px; display: flex; align-items: center; gap: 6px;
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; cursor: pointer;
+  }
+  .checkrow input { margin: 0; }
+  button.primary {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+  }
+  button.primary:hover { background: var(--navy-dark); }
+  button.secondary {
+    background: #fff;
+    color: var(--navy);
+    border: 1px solid var(--navy);
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+  .badge.rent { background: #DCEEDD; color: var(--green); }
+  .badge.trans { background: #E4E9FB; color: #3949AB; }
+  .badge.skill-ok { background: #DCEEDD; color: var(--green); }
+  .badge.skill-dev { background: #FBE2E0; color: #B23A2E; }
+  .career-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .career-card h3 { margin: 0 0 6px; color: var(--navy); font-size: 17px; }
+  .career-card p.blurb { margin: 6px 0 10px; font-size: 14px; color: var(--text); }
+  table.costs { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  table.costs th, table.costs td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+  table.costs th { background: #EEF2F6; color: var(--navy); }
+  table.costs tr.match td { background: #FCF3D9; font-weight: 600; }
+  .profile-box {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .profile-box h2 { margin-top: 0; color: #fff; border: none; }
+  .profile-box .code { font-size: 34px; font-weight: 800; color: var(--gold); }
+  .note {
+    background: #FCF3D9;
+    border-left: 4px solid var(--gold);
+    padding: 10px 14px;
+    font-size: 13px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+  }
+  .note.blue { background: #E4E9FB; border-left-color: #3949AB; }
+  footer.disclaimer {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 24px;
+    line-height: 1.5;
+  }
+  .purpose-answer { font-size: 14px; margin: 4px 0 14px; padding: 10px 12px; background: #F6F7F9; border-radius: 8px; }
+  .skillbar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; }
+  .skillbar-label { width: 220px; flex-shrink: 0; }
+  .skillbar-track { flex: 1; background: #EEF2F6; border-radius: 6px; height: 10px; overflow: hidden; }
+  .skillbar-fill { background: var(--gold); height: 100%; }
+  @media print {
+    button, #quizView { display: none !important; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <header class="top">
+    <h1>Perfilador Profesional</h1>
+    <p>Una guia de orientacion vocacional temprana para familias</p>
+  </header>
+
+  <main id="quizView">
+
+    <div class="card">
+      <h2 class="section-title">1. Datos basicos</h2>
+      <label for="childName">Nombre del hijo/a (opcional)</label>
+      <input type="text" id="childName" placeholder="Ej. Sofia">
+      <label for="childAge">Edad actual</label>
+      <input type="number" id="childAge" min="3" max="18" placeholder="Ej. 12">
+      <label for="country">Pais de residencia de la familia</label>
+      <select id="country">
+        <option value="mx">Mexico</option>
+        <option value="us">Estados Unidos</option>
+        <option value="es">Espana / Europa</option>
+        <option value="other">Otro</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">2. Perfil familiar</h2>
+      <p class="section-help">La trayectoria y los habitos de la familia influyen en el desarrollo vocacional (teoria social-cognitiva de Bandura). No es determinismo: es contexto util para la conversacion.</p>
+      <label for="parent1job">Profesion u oficio del padre/madre o tutor 1</label>
+      <input type="text" id="parent1job" placeholder="Ej. Contador">
+      <label for="parent2job">Profesion u oficio del padre/madre o tutor 2 (opcional)</label>
+      <input type="text" id="parent2job" placeholder="Ej. Enfermera">
+      <label for="familyTradition">Tradicion de carreras en la familia (abuelos, tios cercanos), si la hay</label>
+      <textarea id="familyTradition" placeholder="Ej. Varios ingenieros en la familia paterna"></textarea>
+      <label for="studyLevel">Nivel de estudios mas alto en la familia inmediata</label>
+      <select id="studyLevel">
+        <option value="bachillerato">Bachillerato</option>
+        <option value="licenciatura">Licenciatura</option>
+        <option value="posgrado">Maestria</option>
+        <option value="doctorado">Doctorado</option>
+      </select>
+      <label for="reading">Lectura o conversacion de temas de actualidad en familia</label>
+      <select id="reading">
+        <option value="frecuente">Frecuente</option>
+        <option value="a_veces">A veces</option>
+        <option value="poco">Poco o nunca</option>
+      </select>
+      <label>Actividades extracurriculares actuales del hijo/a</label>
+      <div class="checkrow">
+        <label><input type="checkbox" class="extracurr" value="Deporte"> Deporte</label>
+        <label><input type="checkbox" class="extracurr" value="Arte o musica"> Arte o musica</label>
+        <label><input type="checkbox" class="extracurr" value="Tecnologia o robotica"> Tecnologia / robotica</label>
+        <label><input type="checkbox" class="extracurr" value="Voluntariado"> Voluntariado</label>
+        <label><input type="checkbox" class="extracurr" value="Ninguna por ahora"> Ninguna por ahora</label>
+      </div>
+      <label for="travel">Exposicion a viajes u otras culturas</label>
+      <select id="travel">
+        <option value="mucho">Mucha</option>
+        <option value="moderado">Moderada</option>
+        <option value="poco">Poca</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">3. Perfil socioeconomico</h2>
+      <p class="section-help">Esto solo se usa para ordenar que universidades te mostramos primero en el resultado. No se guarda ni se envia a ningun lado: todo el calculo ocurre en este navegador.</p>
+      <label for="budget">Presupuesto familiar estimado para educacion superior</label>
+      <select id="budget">
+        <option value="publica">Necesito opciones publicas o con beca</option>
+        <option value="media">Rango medio (privada estandar)</option>
+        <option value="alta">Rango alto (privada premium o estudiar en el extranjero)</option>
+        <option value="prefiero_no">Prefiero no decir</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">4. Talentos e intereses</h2>
+      <p class="section-help">Responde pensando en lo que tu hijo/a disfruta hoy, no en lo que crees que "deberia" gustarle. Escala de 1 (no le gusta) a 5 (le encanta).</p>
+      <div id="quizContainer"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">5. Soft skills</h2>
+      <p class="section-help">Basado en las habilidades que el Foro Economico Mundial y la OCDE identifican como mas relevantes para el futuro del trabajo. Escala de 1 (area de oportunidad) a 5 (fortaleza clara).</p>
+      <div id="softContainer"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">6. Historia y sentido (opcional, recomendado desde los 10 anios)</h2>
+      <label for="q_admira">A quien admira tu hijo/a (persona real, de ficcion, o modelo a seguir)</label>
+      <textarea id="q_admira"></textarea>
+      <label for="q_actividad">Que actividad puede hacer durante horas sin aburrirse</label>
+      <textarea id="q_actividad"></textarea>
+      <label for="q_causa">Que problema del mundo le gustaria ayudar a resolver, si pudiera</label>
+      <textarea id="q_causa"></textarea>
+    </div>
+
+    <button class="primary" id="submitBtn">Ver el resultado</button>
+  </main>
+
+  <main id="resultView" style="display:none;"></main>
+
+  <footer class="disclaimer">
+    Esta herramienta es una guia orientativa basada en el modelo RIASEC de John Holland, el marco de
+    habilidades del World Economic Forum y el modelo Big Five de habilidades socioemocionales de la OCDE,
+    cruzada con datos publicos de mercado laboral (O*NET, WEF, Observatorio Laboral / IMCO) y con los
+    Objetivos de Desarrollo Sostenible de la ONU como referencia de trascendencia social. No sustituye una
+    evaluacion psicologica profesional ni una asesoria de orientacion vocacional formal. Los costos de
+    universidades son rangos de referencia, cambian cada ciclo escolar y varian por campus, beca y tipo de cambio.
+  </footer>
+
+</div>
+
+<script>
+// ---------- Datos: preguntas RIASEC ----------
+var QUIZ = [
+  {t:'R', q:'Reparar o armar cosas con las manos (bicicletas, juguetes, muebles).'},
+  {t:'R', q:'Actividades al aire libre, deportes o trabajo fisico.'},
+  {t:'R', q:'Usar herramientas, maquinas o tecnologia practica.'},
+  {t:'R', q:'Actividades de construccion, mecanica o electronica.'},
+  {t:'I', q:'Hacer preguntas sobre como funcionan las cosas.'},
+  {t:'I', q:'Resolver problemas de matematicas o logica.'},
+  {t:'I', q:'Leer sobre ciencia, experimentos o descubrimientos.'},
+  {t:'I', q:'Investigar temas a fondo por su cuenta.'},
+  {t:'A', q:'Dibujar, pintar o crear cosas visuales.'},
+  {t:'A', q:'Tocar un instrumento, cantar o actuar.'},
+  {t:'A', q:'Inventar historias, escribir o producir contenido.'},
+  {t:'A', q:'Expresarse de forma original y poco convencional.'},
+  {t:'S', q:'Ayudar, cuidar o ensenar a otros ninios.'},
+  {t:'S', q:'Trabajar en equipo y colaborar con otros.'},
+  {t:'S', q:'Escuchar y dar consejo a sus amigos.'},
+  {t:'S', q:'Participar en actividades de voluntariado o servicio.'},
+  {t:'E', q:'Organizar y liderar juegos o actividades con otros ninios.'},
+  {t:'E', q:'Convencer a otros de sus ideas.'},
+  {t:'E', q:'Vender, negociar o hacer intercambios (aunque sean juguetes).'},
+  {t:'E', q:'Tomar la iniciativa y le gusta destacar.'},
+  {t:'C', q:'Ordenar, clasificar o llevar registro de cosas (colecciones, listas).'},
+  {t:'C', q:'Seguir reglas e instrucciones con precision.'},
+  {t:'C', q:'Trabajar con numeros, datos o presupuestos.'},
+  {t:'C', q:'Planear con anticipacion y ser organizado.'}
+];
+
+var TYPE_INFO = {
+  R: {name:'Realista', desc:'aprende haciendo, con las manos y con resultados concretos y tangibles.'},
+  I: {name:'Investigador', desc:'le atrae entender por que pasan las cosas y resolver problemas complejos.'},
+  A: {name:'Artistico', desc:'necesita espacio para crear, expresarse y salirse de lo convencional.'},
+  S: {name:'Social', desc:'se energiza ayudando, ensenando o acompaniando a otras personas.'},
+  E: {name:'Emprendedor', desc:'le gusta liderar, persuadir y tomar la iniciativa en proyectos.'},
+  C: {name:'Convencional', desc:'se siente comodo con el orden, los datos y los procesos bien definidos.'}
+};
+
+// ---------- Datos: soft skills (WEF Future of Jobs + OCDE SSES / Big Five) ----------
+var SOFT_SKILLS = [
+  {id:'analitico', label:'Pensamiento analitico y resolucion de problemas',
+   tip:'Juegos de logica, rompecabezas, ajedrez, y pedirle que explique "por que" antes de darle la respuesta.'},
+  {id:'resiliencia', label:'Resiliencia y adaptabilidad ante el cambio',
+   tip:'Dejarlo enfrentar retos pequenios con posibilidad real de fallar, sin rescatarlo de inmediato.'},
+  {id:'liderazgo', label:'Liderazgo e iniciativa',
+   tip:'Darle responsabilidad real en tareas familiares o de equipo, que organice algo desde cero.'},
+  {id:'creatividad', label:'Creatividad e innovacion',
+   tip:'Tiempo libre no estructurado y materiales para construir o crear sin instrucciones fijas.'},
+  {id:'autodisciplina', label:'Autodisciplina y motivacion propia',
+   tip:'Rutinas y metas pequenias con seguimiento, celebrando el proceso y no solo el resultado.'},
+  {id:'tecnologia', label:'Alfabetizacion tecnologica y digital',
+   tip:'Cursos cortos de programacion o herramientas digitales, proyectos practicos con tecnologia.'},
+  {id:'empatia', label:'Empatia y trabajo en equipo',
+   tip:'Actividades de equipo (deporte, teatro, voluntariado) y conversar sobre como se siente otra persona.'},
+  {id:'curiosidad', label:'Curiosidad y aprendizaje autonomo',
+   tip:'Dejarlo explorar temas por su cuenta: documentales, libros, museos, proyectos propios.'},
+  {id:'comunicacion', label:'Comunicacion (expresar ideas con claridad)',
+   tip:'Practicar explicar algo en voz alta, debates familiares, y espacios para escribir.'},
+  {id:'regulacion', label:'Regulacion emocional ante la frustracion',
+   tip:'Nombrar emociones en casa, practicar pausas antes de reaccionar, modelar calma en conflictos.'}
+];
+
+// ---------- Datos: catalogo de 18 carreras ----------
+var CAREERS = [
+  {id:'civil', name:'Ingenieria Civil', r:['R','I'], cat:'stem', rent:4, trans:4,
+   ods:'ODS 9 y 11: infraestructura y ciudades sostenibles',
+   blurb:'Disenia y construye la infraestructura que necesita la sociedad: carreteras, puentes, edificios, sistemas de agua.',
+   soft:['analitico','autodisciplina','comunicacion']},
+  {id:'mecatronica', name:'Ingenieria Mecatronica / Robotica', r:['R','I'], cat:'stem', rent:5, trans:3,
+   ods:'ODS 9: industria, innovacion e infraestructura',
+   blurb:'Combina mecanica, electronica y programacion para automatizar la industria. Alta demanda por la automatizacion global.',
+   soft:['analitico','tecnologia','creatividad']},
+  {id:'energia', name:'Ingenieria en Energias Renovables', r:['R','I'], cat:'stem', rent:4, trans:5,
+   ods:'ODS 7 y 13: energia limpia y accion climatica',
+   blurb:'Disenia sistemas de energia solar, eolica e hidrica. Uno de los sectores de mayor crecimiento proyectado a 2030.',
+   soft:['analitico','resiliencia','curiosidad']},
+  {id:'medicina', name:'Medicina', r:['I','S'], cat:'salud', rent:5, trans:5,
+   ods:'ODS 3: salud y bienestar',
+   blurb:'Diagnostica, trata y previene enfermedades. La carrera con mejor ingreso promedio en Mexico segun el Observatorio Laboral.',
+   soft:['regulacion','empatia','autodisciplina']},
+  {id:'datos', name:'Ciencia de Datos / Inteligencia Artificial', r:['I','C'], cat:'stem', rent:5, trans:3,
+   ods:'ODS 9: innovacion e infraestructura digital',
+   blurb:'Analiza datos y entrena modelos de IA. El area de mayor crecimiento porcentual segun el World Economic Forum a 2030.',
+   soft:['analitico','tecnologia','curiosidad']},
+  {id:'biotec', name:'Biotecnologia / Investigacion Biomedica', r:['I','R'], cat:'stem', rent:3, trans:5,
+   ods:'ODS 3: salud y bienestar',
+   blurb:'Investiga a nivel celular y molecular para desarrollar medicamentos, vacunas y tratamientos nuevos.',
+   soft:['curiosidad','autodisciplina','analitico']},
+  {id:'arquitectura', name:'Arquitectura', r:['A','R'], cat:'diseno', rent:3, trans:4,
+   ods:'ODS 11: ciudades y comunidades sostenibles',
+   blurb:'Disenia espacios habitables funcionales, sostenibles y esteticos, desde casas hasta ciudades enteras.',
+   soft:['creatividad','comunicacion','analitico']},
+  {id:'uxui', name:'Diseno UX/UI y Producto Digital', r:['A','I'], cat:'diseno', rent:4, trans:3,
+   ods:'ODS 9: innovacion',
+   blurb:'Disenia la experiencia de apps y productos digitales. Alta demanda en la economia digital global.',
+   soft:['creatividad','empatia','tecnologia']},
+  {id:'comunicacion', name:'Comunicacion Audiovisual y Contenido Digital', r:['A','S'], cat:'diseno', rent:3, trans:3,
+   ods:'ODS 9: economia creativa e innovacion',
+   blurb:'Produce contenido, historias y medios audiovisuales para plataformas digitales y tradicionales.',
+   soft:['creatividad','comunicacion','resiliencia']},
+  {id:'psicologia', name:'Psicologia', r:['S','A'], cat:'salud', rent:3, trans:5,
+   ods:'ODS 3: salud mental y bienestar',
+   blurb:'Atiende la salud mental y el desarrollo humano. Demanda creciente por la prioridad social a la salud mental.',
+   soft:['empatia','regulacion','comunicacion']},
+  {id:'enfermeria', name:'Enfermeria', r:['S','R'], cat:'salud', rent:3, trans:5,
+   ods:'ODS 3: salud y bienestar',
+   blurb:'Cuida pacientes de forma directa. Escasez global de personal de enfermeria, alta empleabilidad.',
+   soft:['empatia','regulacion','resiliencia']},
+  {id:'pedagogia', name:'Pedagogia y Tecnologia Educativa', r:['S','A'], cat:'educacion', rent:2, trans:5,
+   ods:'ODS 4: educacion de calidad',
+   blurb:'Disenia la forma en que las nuevas generaciones aprenden, combinando educacion y tecnologia.',
+   soft:['comunicacion','empatia','creatividad']},
+  {id:'negocios', name:'Administracion y Negocios Internacionales', r:['E','C'], cat:'negocios', rent:3, trans:3,
+   ods:'ODS 8: trabajo decente y crecimiento economico',
+   blurb:'Dirige organizaciones y proyectos, con vision de mercados globales.',
+   soft:['liderazgo','comunicacion','resiliencia']},
+  {id:'finanzas', name:'Finanzas y Actuaria', r:['E','C'], cat:'negocios', rent:5, trans:3,
+   ods:'ODS 8: crecimiento economico',
+   blurb:'Analiza riesgo, inversion y mercados. Una de las areas mejor pagadas segun el Observatorio Laboral de Mexico.',
+   soft:['analitico','autodisciplina','regulacion']},
+  {id:'derecho', name:'Derecho (corporativo o ambiental)', r:['E','S'], cat:'negocios', rent:3, trans:4,
+   ods:'ODS 16: paz, justicia e instituciones solidas',
+   blurb:'Defiende derechos y disenia las reglas que rigen la sociedad y los negocios.',
+   soft:['comunicacion','analitico','liderazgo']},
+  {id:'contaduria', name:'Contaduria Publica y Finanzas Corporativas', r:['C','E'], cat:'negocios', rent:3, trans:2,
+   ods:'ODS 8: trabajo decente',
+   blurb:'Gestiona las finanzas y el cumplimiento fiscal de empresas. Demanda estable en cualquier ciclo economico.',
+   soft:['autodisciplina','analitico','regulacion']},
+  {id:'sistemas', name:'Ingenieria en Sistemas / Ciberseguridad', r:['C','I'], cat:'stem', rent:5, trans:3,
+   ods:'ODS 9: infraestructura digital segura',
+   blurb:'Protege datos y sistemas. Una de las tres areas de mayor crecimiento segun el World Economic Forum.',
+   soft:['analitico','tecnologia','autodisciplina']},
+  {id:'actuaria', name:'Actuaria', r:['C','I'], cat:'negocios', rent:5, trans:3,
+   ods:'ODS 8: estabilidad economica y financiera',
+   blurb:'Calcula y gestiona riesgo financiero. Base tecnica de la industria aseguradora y de pensiones.',
+   soft:['analitico','autodisciplina','curiosidad']}
+];
+
+// ---------- Datos: palabras clave para detectar trayectoria familiar por categoria ----------
+var FAMILY_KEYWORDS = {
+  stem: ['ingenier', 'sistemas', 'programa', 'tecnolog', 'desarrollador', 'informat'],
+  salud: ['medic', 'doctor', 'enfermer', 'salud', 'psicolog', 'nutriolog', 'odontolog'],
+  negocios: ['administra', 'finanz', 'contad', 'derecho', 'abogad', 'actuari', 'negocio', 'venta', 'seguro'],
+  diseno: ['disen', 'arquitect', 'comunicacion', 'artist', 'publicidad', 'marketing'],
+  educacion: ['maestr', 'profesor', 'docente', 'pedagog', 'educacion']
+};
+
+// ---------- Datos: costos por categoria y region ----------
+var COSTS = {
+  stem: {
+    mx_pub: {range:'Practicamente gratuita (cuota simbolica anual)', ex:'UNAM, IPN', tier:'publica'},
+    mx_priv: {range:'$450,000 - $1,200,000 MXN, carrera completa', ex:'Tec de Monterrey, Anahuac, UDLAP', tier:'media'},
+    us_pub: {range:'$40,000 - $60,000 USD, carrera completa (residente)', ex:'Georgia Tech, UT Austin, Purdue', tier:'media'},
+    us_priv: {range:'$130,000 - $320,000 USD, carrera completa', ex:'MIT, Stanford, Carnegie Mellon', tier:'alta'},
+    eu_pub: {range:'Desde gratis (Alemania, EU) hasta 6,000 - 25,500 EUR/anio (no EU)', ex:'TU Munich, TU Delft, ETH Zurich', tier:'media'},
+    eu_priv: {range:'8,000 - 20,000 EUR/anio', ex:'Escuelas politecnicas privadas en Espania', tier:'alta'}
+  },
+  salud: {
+    mx_pub: {range:'Practicamente gratuita, ingreso muy competitivo', ex:'UNAM Facultad de Medicina, IPN', tier:'publica'},
+    mx_priv: {range:'$1,180,000 - $2,400,000 MXN, carrera completa (Medicina)', ex:'Anahuac, Panamericana, Tec de Monterrey', tier:'alta'},
+    us_pub: {range:'Aprox. $300,000 USD, 4 anios (Medicina, residente)', ex:'Universidades publicas estatales con escuela de medicina', tier:'alta'},
+    us_priv: {range:'Aprox. $408,000 USD, 4 anios (Medicina)', ex:'Universidades privadas con escuela de medicina', tier:'alta'},
+    eu_pub: {range:'Gratis o casi gratis en Alemania; 1,500 - 5,000 EUR/anio en Espania (no EU)', ex:'Universidades publicas en Alemania y Espania', tier:'media'},
+    eu_priv: {range:'15,000 - 25,000 EUR/anio (Medicina privada)', ex:'Universidades privadas en Espania', tier:'alta'}
+  },
+  negocios: {
+    mx_pub: {range:'Practicamente gratuita', ex:'UNAM, IPN', tier:'publica'},
+    mx_priv: {range:'$1,000,000 - $1,600,000 MXN, carrera completa', ex:'ITAM, Universidad Panamericana, Ibero', tier:'alta'},
+    us_pub: {range:'$40,000 - $80,000 USD, carrera completa (residente)', ex:'Universidades publicas con escuela de negocios', tier:'media'},
+    us_priv: {range:'$120,000 - $220,000 USD, carrera completa', ex:'Universidades privadas de prestigio', tier:'alta'},
+    eu_pub: {range:'1,500 - 10,000 EUR/anio', ex:'Universidades publicas en Espania y Alemania', tier:'media'},
+    eu_priv: {range:'20,000 - 90,000 EUR, programa completo', ex:'IE Business School Madrid, Bocconi Milan', tier:'alta'}
+  },
+  diseno: {
+    mx_pub: {range:'Practicamente gratuita', ex:'UNAM', tier:'publica'},
+    mx_priv: {range:'$370,000 - $870,000 MXN, carrera completa', ex:'Ibero, La Salle, UVM, UNITEC', tier:'media'},
+    us_pub: {range:'$47,000 - $70,000 USD, carrera completa (residente)', ex:'Universidades publicas con escuela de diseno', tier:'media'},
+    us_priv: {range:'$100,000 - $155,000 USD, carrera completa', ex:'Escuelas de diseno y arquitectura privadas', tier:'alta'},
+    eu_pub: {range:'Desde 4,000 EUR/anio (muy accesible)', ex:'Politecnico di Milano', tier:'media'},
+    eu_priv: {range:'10,000 - 20,000 EUR/anio', ex:'IED Madrid / Barcelona', tier:'alta'}
+  },
+  educacion: {
+    mx_pub: {range:'Practicamente gratuita', ex:'UNAM, UPN (Universidad Pedagogica Nacional)', tier:'publica'},
+    mx_priv: {range:'$400,000 - $700,000 MXN, carrera completa', ex:'Ibero, Anahuac', tier:'media'},
+    us_pub: {range:'$35,000 - $55,000 USD, carrera completa (residente)', ex:'Universidades publicas con escuela de educacion', tier:'media'},
+    us_priv: {range:'$90,000 - $150,000 USD, carrera completa', ex:'Universidades privadas', tier:'alta'},
+    eu_pub: {range:'Desde gratis (Alemania) hasta 3,000 - 8,000 EUR/anio', ex:'Universidades publicas en Alemania y Espania', tier:'media'},
+    eu_priv: {range:'8,000 - 15,000 EUR/anio', ex:'Universidades privadas en Espania', tier:'alta'}
+  }
+};
+
+var CAT_NAMES = {stem:'Ingenieria y Ciencia de Datos', salud:'Ciencias de la Salud', negocios:'Negocios, Finanzas y Derecho', diseno:'Diseno, Arquitectura y Comunicacion', educacion:'Educacion'};
+
+var BUDGET_LABEL = {
+  publica: 'opciones publicas o con beca',
+  media: 'rango medio (privada estandar)',
+  alta: 'rango alto (privada premium o en el extranjero)',
+  prefiero_no: ''
+};
+
+// ---------- Render generico de cuestionarios tipo Likert ----------
+function renderLikert(containerId, items, namePrefix, labels) {
+  var container = document.getElementById(containerId);
+  var html = '';
+  for (var i = 0; i < items.length; i++) {
+    var text = items[i].q || items[i].label;
+    html += '<div class="question">';
+    html += '<p class="qtext">' + (i + 1) + '. ' + text + '</p>';
+    html += '<div class="scale" data-idx="' + i + '">';
+    for (var v = 1; v <= 5; v++) {
+      html += '<label class="opt">';
+      html += '<input type="radio" name="' + namePrefix + i + '" value="' + v + '">';
+      html += labels[v - 1];
+      html += '</label>';
+    }
+    html += '</div></div>';
+  }
+  container.innerHTML = html;
+  container.querySelectorAll('input[type=radio]').forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      var scale = this.closest('.scale');
+      scale.querySelectorAll('label.opt').forEach(function (l) { l.classList.remove('checked'); });
+      this.closest('label.opt').classList.add('checked');
+    });
+  });
+}
+
+// ---------- Calculo del perfil RIASEC ----------
+function computeScores() {
+  var scores = {R:0, I:0, A:0, S:0, E:0, C:0};
+  for (var i = 0; i < QUIZ.length; i++) {
+    var checked = document.querySelector('input[name=q' + i + ']:checked');
+    var val = checked ? parseInt(checked.value, 10) : 3;
+    scores[QUIZ[i].t] += val;
+  }
+  return scores;
+}
+
+function topTypes(scores) {
+  var arr = Object.keys(scores).map(function (k) { return {t: k, v: scores[k]}; });
+  arr.sort(function (a, b) { return b.v - a.v; });
+  return arr;
+}
+
+// ---------- Calculo de soft skills ----------
+function computeSoftScores() {
+  var scores = {};
+  for (var i = 0; i < SOFT_SKILLS.length; i++) {
+    var checked = document.querySelector('input[name=s' + i + ']:checked');
+    var val = checked ? parseInt(checked.value, 10) : 3;
+    scores[SOFT_SKILLS[i].id] = val;
+  }
+  return scores;
+}
+
+function softSkillById(id) {
+  for (var i = 0; i < SOFT_SKILLS.length; i++) {
+    if (SOFT_SKILLS[i].id === id) return SOFT_SKILLS[i];
+  }
+  return null;
+}
+
+// ---------- Puntuacion de carreras ----------
+function careerMatchScore(career, scores) {
+  var primary = scores[career.r[0]] || 0;
+  var secondary = career.r[1] ? (scores[career.r[1]] || 0) : 0;
+  var raw = primary * 1.0 + secondary * 0.6;
+  var maxRaw = 20 * 1.6;
+  return (raw / maxRaw) * 5;
+}
+
+function finalScore(career, scores) {
+  var match = careerMatchScore(career, scores);
+  return match * 0.5 + career.rent * 0.25 + career.trans * 0.25;
+}
+
+function ageNote(age) {
+  if (!age) return '';
+  if (age <= 8) {
+    return 'A esta edad (segun la teoria de Gottfredson) tu hijo/a apenas empieza a distinguir "tamanio y poder" y roles. Este resultado describe talentos emergentes, no una decision de carrera. Repite este perfilador cada 2-3 anios.';
+  }
+  if (age <= 12) {
+    return 'A esta edad tu hijo/a esta formando conciencia de sus propias habilidades y del estatus social de las cosas (Gottfredson). Sigue siendo una etapa de exploracion de talento, no de decision. Repite este perfilador en 2-3 anios.';
+  }
+  if (age <= 15) {
+    return 'Segun Donald Super, esta es la etapa de Exploracion: tu hijo/a ya puede cruzar interes real con aptitud. Es un buen momento para conversar sobre estas carreras, sin cerrar opciones todavia.';
+  }
+  return 'Tu hijo/a esta en la etapa de decision real de carrera. Este resultado es un buen punto de partida para una conversacion mas profunda, idealmente acompaniada de orientacion vocacional profesional.';
+}
+
+// ---------- Deteccion de trayectoria familiar ----------
+function familyMatchNote(cat) {
+  var p1 = (document.getElementById('parent1job').value || '').toLowerCase();
+  var p2 = (document.getElementById('parent2job').value || '').toLowerCase();
+  var trad = (document.getElementById('familyTradition').value || '').toLowerCase();
+  var combined = p1 + ' ' + p2 + ' ' + trad;
+  var keywords = FAMILY_KEYWORDS[cat] || [];
+  for (var i = 0; i < keywords.length; i++) {
+    if (combined.indexOf(keywords[i]) !== -1) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// ---------- Tabla de costos con la fila del presupuesto resaltada ----------
+function costsTable(cat, budgetTier) {
+  var c = COSTS[cat];
+  var rows = [
+    ['Mexico - publica', c.mx_pub],
+    ['Mexico - privada', c.mx_priv],
+    ['Estados Unidos - publica', c.us_pub],
+    ['Estados Unidos - privada', c.us_priv],
+    ['Europa - publica', c.eu_pub],
+    ['Europa - privada', c.eu_priv]
+  ];
+  var html = '<table class="costs"><tr><th>Region</th><th>Costo aproximado</th><th>Ejemplos</th></tr>';
+  for (var i = 0; i < rows.length; i++) {
+    var isMatch = budgetTier && rows[i][1].tier === budgetTier;
+    html += '<tr class="' + (isMatch ? 'match' : '') + '"><td>' + rows[i][0] + '</td><td>' + rows[i][1].range + '</td><td>' + rows[i][1].ex + '</td></tr>';
+  }
+  html += '</table>';
+  if (budgetTier) {
+    html += '<p style="font-size:11.5px;color:var(--muted);margin-top:4px;">Filas resaltadas: opciones mas cercanas al presupuesto que indicaste.</p>';
+  }
+  return html;
+}
+
+// ---------- Analisis de brecha de soft skills por carrera ----------
+function skillGapHtml(career, softScores) {
+  var html = '<div style="margin-top:10px;"><p style="font-size:13px;font-weight:600;margin:0 0 6px;">Soft skills clave para esta carrera:</p>';
+  for (var i = 0; i < career.soft.length; i++) {
+    var skill = softSkillById(career.soft[i]);
+    var val = softScores[skill.id] || 3;
+    if (val >= 4) {
+      html += '<span class="badge skill-ok">' + skill.label + ' - ya es fortaleza</span>';
+    } else {
+      html += '<span class="badge skill-dev">' + skill.label + ' - a desarrollar</span>';
+    }
+  }
+  html += '</div>';
+  var toDevelop = career.soft.filter(function (id) { return (softScores[id] || 3) < 4; });
+  if (toDevelop.length > 0) {
+    html += '<div style="margin-top:8px;font-size:12.5px;color:var(--text);">';
+    for (var j = 0; j < toDevelop.length; j++) {
+      var s = softSkillById(toDevelop[j]);
+      html += '<p style="margin:4px 0;"><strong>' + s.label + ':</strong> ' + s.tip + '</p>';
+    }
+    html += '</div>';
+  }
+  return html;
+}
+
+// ---------- Render de resultados ----------
+function renderResults() {
+  var name = document.getElementById('childName').value || 'tu hijo/a';
+  var age = parseInt(document.getElementById('childAge').value, 10);
+  var budgetTier = document.getElementById('budget').value;
+  if (budgetTier === 'prefiero_no') budgetTier = null;
+
+  var scores = computeScores();
+  var ranked = topTypes(scores);
+  var primary = ranked[0];
+  var secondary = ranked[1];
+  var code = primary.t + secondary.t;
+
+  var softScores = computeSoftScores();
+
+  var careersScored = CAREERS.map(function (c) {
+    return {career: c, score: finalScore(c, scores)};
+  });
+  careersScored.sort(function (a, b) { return b.score - a.score; });
+  var top5 = careersScored.slice(0, 5);
+
+  var html = '';
+
+  html += '<div class="profile-box">';
+  html += '<h2>Perfil de ' + name + '</h2>';
+  html += '<div class="code">' + code + '</div>';
+  html += '<p>Perfil primario <strong>' + TYPE_INFO[primary.t].name + '</strong>: ' + TYPE_INFO[primary.t].desc + '</p>';
+  html += '<p>Perfil secundario <strong>' + TYPE_INFO[secondary.t].name + '</strong>: ' + TYPE_INFO[secondary.t].desc + '</p>';
+  html += '</div>';
+
+  if (age) {
+    html += '<div class="note">' + ageNote(age) + '</div>';
+  }
+
+  var extracurr = [];
+  document.querySelectorAll('.extracurr:checked').forEach(function (el) { extracurr.push(el.value); });
+  var p1 = document.getElementById('parent1job').value;
+  var p2 = document.getElementById('parent2job').value;
+  if (p1 || p2 || extracurr.length > 0) {
+    html += '<div class="note blue">';
+    html += '<strong>Contexto familiar:</strong> ';
+    var ctxParts = [];
+    if (p1) ctxParts.push('profesion en casa: ' + p1 + (p2 ? ' y ' + p2 : ''));
+    if (extracurr.length > 0) ctxParts.push('actividades actuales: ' + extracurr.join(', '));
+    html += ctxParts.join('. ') + '.';
+    html += '</div>';
+  }
+
+  html += '<div class="card"><h2 class="section-title">Perfil de soft skills</h2>';
+  html += '<p style="font-size:13px;color:var(--muted);margin-top:-6px;">Autoevaluacion de los padres sobre 10 habilidades clave (WEF / OCDE).</p>';
+  for (var si = 0; si < SOFT_SKILLS.length; si++) {
+    var sk = SOFT_SKILLS[si];
+    var val = softScores[sk.id] || 3;
+    html += '<div class="skillbar-row"><div class="skillbar-label">' + sk.label + '</div>';
+    html += '<div class="skillbar-track"><div class="skillbar-fill" style="width:' + (val * 20) + '%;"></div></div>';
+    html += '<div>' + val + '/5</div></div>';
+  }
+  html += '</div>';
+
+  var admira = document.getElementById('q_admira').value;
+  var actividad = document.getElementById('q_actividad').value;
+  var causa = document.getElementById('q_causa').value;
+  if (admira || actividad || causa) {
+    html += '<div class="card"><h2 class="section-title">Historia y sentido</h2>';
+    if (admira) html += '<div class="purpose-answer"><strong>A quien admira:</strong> ' + admira + '</div>';
+    if (actividad) html += '<div class="purpose-answer"><strong>Actividad favorita:</strong> ' + actividad + '</div>';
+    if (causa) html += '<div class="purpose-answer"><strong>Causa que le importa:</strong> ' + causa + '</div>';
+    html += '<p style="font-size:13px;color:var(--muted);">Estas respuestas no se puntuan, pero son la base de una conversacion sobre proposito: que necesidad del mundo conecta con lo que tu hijo/a ya disfruta y admira.</p>';
+    html += '</div>';
+  }
+
+  html += '<div class="card"><h2 class="section-title">Carreras que mas se ajustan a este perfil</h2>';
+  html += '<p style="font-size:13px;color:var(--muted);margin-top:-6px;">Ordenadas por una combinacion de ajuste de interes, rentabilidad proyectada (O*NET, WEF, Observatorio Laboral/IMCO) y trascendencia social (Objetivos de Desarrollo Sostenible de la ONU).</p>';
+  for (var i = 0; i < top5.length; i++) {
+    var c = top5[i].career;
+    html += '<div class="career-card">';
+    html += '<h3>' + (i + 1) + '. ' + c.name + '</h3>';
+    html += '<span class="badge rent">Rentabilidad ' + c.rent + '/5</span>';
+    html += '<span class="badge trans">Trascendencia ' + c.trans + '/5</span>';
+    html += '<p class="blurb">' + c.blurb + '</p>';
+    html += '<p style="font-size:12.5px;color:var(--muted);"><strong>' + c.ods + '</strong></p>';
+    if (familyMatchNote(c.cat)) {
+      html += '<p style="font-size:12.5px;color:#3949AB;"><strong>Hay trayectoria familiar en esta area</strong> - puede ser una ventaja de mentoria y red de contactos.</p>';
+    }
+    html += skillGapHtml(c, softScores);
+    html += '<details><summary style="cursor:pointer;font-weight:600;color:var(--navy);font-size:13.5px;margin-top:10px;">Ver universidades y costos (' + CAT_NAMES[c.cat] + ')</summary>';
+    html += costsTable(c.cat, budgetTier);
+    html += '</details>';
+    html += '</div>';
+  }
+  html += '</div>';
+
+  html += '<button class="secondary" onclick="window.print()">Descargar / imprimir este resultado</button>';
+  html += '<button class="secondary" id="restartBtn2">Hacer el perfil de otro hijo/a</button>';
+
+  var resultView = document.getElementById('resultView');
+  resultView.innerHTML = html;
+  document.getElementById('restartBtn2').addEventListener('click', function () {
+    location.reload();
+  });
+
+  document.getElementById('quizView').style.display = 'none';
+  resultView.style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  var likertLabels = ['No le gusta', 'Poco', 'Neutral', 'Le gusta', 'Le encanta'];
+  var softLabels = ['Area de oportunidad', 'En desarrollo', 'Neutral', 'Bien desarrollada', 'Fortaleza clara'];
+  renderLikert('quizContainer', QUIZ, 'q', likertLabels);
+  renderLikert('softContainer', SOFT_SKILLS, 's', softLabels);
+  document.getElementById('submitBtn').addEventListener('click', renderResults);
+});
+</script>
+</body>
+</html>
